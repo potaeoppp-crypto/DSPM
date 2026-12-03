@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ประเมินพัฒนาการลูก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: อบอุ่น อ่อนโยน เหมือนพยาบาลคุยกับพ่อแม่
+   IDEA: หน้าสมุดบันทึกสุขภาพแม่และเด็กเล่มสีชมพู
+   PICTURE: ตัวแบบประเมินเอง — บัตรอายุลูก + เช็กลิสต์ 5 ด้าน + ใบสรุปผล
+   COLOUR and TYPE: ชมพูกุหลาบ + ชมพูอ่อน + เขียว (ผ่าน) ส้ม (ไม่ผ่าน), Mitr + Sarabun
+   LAYOUT: คอลัมน์เดียว ซ้อนบนมือถือ */
+:root{color-scheme:light dark;
+--bg:light-dark(#fde8ef,#2a1520);--paper:light-dark(#fff,#3a1f2c);--ink:light-dark(#3b1f2b,#fbe6ee);
+--soft:light-dark(#f9d2df,#4c2738);--rose:light-dark(#d6336c,#ff8fb3);--rose2:light-dark(#b02457,#ffb3cb);
+--mut:light-dark(#7d5566,#d8a9bb);--ok:light-dark(#1f8a5b,#6fe0aa);--okbg:light-dark(#dcf5e8,#1e3a2d);
+--no:light-dark(#c2410c,#ffa478);--nobg:light-dark(#fde4d6,#43271a);--line:light-dark(#f3bfd0,#5d3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Mitr,Sarabun,sans-serif;font-weight:500;line-height:1.25}
+nav.top{position:sticky;top:0;z-index:30;height:60px;background:var(--rose2);color:#fff;display:flex;align-items:center;gap:12px;padding:0 max(2vw,12px);box-shadow:0 2px 12px #0002}
+nav.top a{color:#fff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:8px;font:500 19px Mitr,sans-serif;white-space:nowrap}.brand svg{width:28px;height:28px}
+.tnav{margin-left:auto;display:flex;gap:4px}
+.tnav a,.side a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-size:16px;min-height:44px;white-space:nowrap}
+.tnav a svg,.side a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tnav a:hover,.tnav a.on{background:#ffffff26}
+.burger{display:none;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;padding:10px}
+.burger span{display:block;height:3px;background:#fff;border-radius:2px}
+.side{position:fixed;top:60px;left:0;bottom:0;width:236px;background:var(--paper);border-right:1px solid var(--line);padding:16px 12px;z-index:25;overflow-y:auto}
+.side .sh{margin:0 12px 8px;font:500 14px Mitr,sans-serif;color:var(--mut)}
+.side a{color:var(--ink);text-decoration:none;margin-bottom:4px}
+.side a:hover{background:var(--soft)}.side a.on{background:var(--rose);color:#fff}
+.mini{margin:16px 6px 0;font-size:14px}
+.mini .box{background:var(--nobg);border:2px solid var(--no);border-radius:14px;padding:10px 12px}
+.mini b{color:var(--no);font-family:Mitr,sans-serif;font-weight:500;display:block}
+.scrim{display:none}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(min-width:1101px){body{padding-left:236px}nav.top{margin-left:-236px}.burger{display:none}}
+@media(max-width:1100px){.side{transform:translateX(-100%);transition:transform .25s;top:60px;box-shadow:4px 0 20px #0003}.side.open{transform:none}
+ .scrim.open{display:block;position:fixed;inset:60px 0 0 0;background:#0005;z-index:24}.burger{display:flex}}
+@media(max-width:760px){.tnav{display:none}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}html{scroll-behavior:auto}}
+header{background:var(--rose);color:#fff;padding:28px max(5vw,16px) 64px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 -1px 0;height:36px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hd{max-width:860px;margin:auto;display:flex;gap:20px;align-items:center}
+header h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;font-size:16px}
+header svg{flex:none;width:110px;height:110px}
+main{max-width:860px;margin:-20px auto 0;padding:0 max(4vw,12px) 48px;position:relative}
+.card{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 6px 24px #d6336c22;margin-bottom:18px;border:1px solid var(--line)}
+.card h2{font-size:22px;margin:0 0 14px;color:var(--rose2)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-size:15px;color:var(--mut);margin-bottom:4px}
+input{width:100%;font:16px Sarabun,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.age{margin-top:16px;background:var(--soft);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.age b{font-family:Mitr;font-weight:500;font-size:clamp(24px,4vw,32px);color:var(--rose2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{flex:none;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:15px Sarabun;cursor:pointer;min-height:44px;white-space:nowrap}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.scr{border-style:dashed}
+.chip .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.ghd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin:8px 0 6px}
+.ghd h3{margin:0;font-size:24px}
+.tag{font-size:14px;background:var(--soft);color:var(--rose2);padding:4px 10px;border-radius:999px}
+.dom{margin-top:16px}
+.dom h4{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.dom h4 i,.tl i{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.it{padding:12px 14px;border-radius:14px;background:var(--bg);margin-bottom:8px;border:2px solid transparent}
+.it .top{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;grid-template-areas:"t i b";gap:12px;align-items:center}
+.it .tx{grid-area:t}.it .bt{grid-area:b}
+.ico{grid-area:i;width:64px;height:64px;border-radius:16px;padding:8px;background:var(--paper);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:currentColor;stroke:none}.ico text{fill:currentColor;stroke:none;font:500 15px Mitr,sans-serif}
+.dt{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;font-size:16px}
+.dt td,.dt th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.dt th{font:500 15px Mitr,sans-serif;color:var(--mut)}
+.pp{color:var(--ok);font-weight:600;white-space:nowrap}.ff{color:var(--no);font-weight:600;white-space:nowrap}.ww{color:var(--mut);white-space:nowrap}
+.dt tr:last-child td{border-bottom:0}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#06C755;border-color:#06C755;color:#fff}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin:4px 0}
+.seg button{min-height:40px;min-width:64px;border-radius:999px;border:2px solid var(--no);background:var(--paper);color:var(--no);font:600 15px Sarabun;cursor:pointer}
+.seg button.on{background:var(--no);color:#fff}
+small.sm{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.appt{background:var(--paper);border:3px solid var(--no);border-radius:22px;padding:18px 22px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.appt.due{background:var(--nobg)}
+.appt b.big{font:500 22px Mitr,sans-serif;color:var(--no);display:block}
+.del{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;min-width:40px;min-height:40px}
+.go{background:none;border:0;color:var(--rose2);font:600 16px Sarabun;text-decoration:underline;cursor:pointer;padding:0;min-height:32px;text-align:left}
+.it.p{border-color:var(--ok);background:var(--okbg)}.it.f{border-color:var(--no);background:var(--nobg)}
+.n{color:var(--mut);font-size:14px;margin-right:4px}
+.bt{display:flex;gap:6px}
+.bt button{min-height:44px;min-width:76px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Sarabun;cursor:pointer}
+.bt .y.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.bt .x.on{background:var(--no);border-color:var(--no);color:#fff}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--rose2);font-size:15px;min-height:32px;display:flex;align-items:center}
+.tip{margin:6px 0 0;padding:10px 12px;background:var(--paper);border-radius:10px;font-size:16px;border-left:4px solid var(--rose)}
+.it.f .tip{border-left-color:var(--no)}
+#res{scroll-margin-top:16px}
+.res{border-radius:20px;padding:20px;margin-top:20px}
+.res h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px)}
+.res h4{margin:18px 0 8px;font-size:18px}
+.res p{margin:4px 0}
+.r0{background:var(--soft)}.r1{background:var(--okbg)}.r2{background:var(--nobg)}
+.r1 h3{color:var(--ok)}.r2 h3{color:var(--no)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar span{display:block;height:100%;background:var(--rose);transition:width .3s}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;background:var(--paper);border-radius:14px;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--no);color:#fff;font:500 15px/28px Mitr;text-align:center}
+.r1 .steps li::before{background:var(--ok)}
+.tl{background:var(--paper);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.tl b{display:flex;gap:8px;align-items:center;font-weight:600}
+.tl p{margin:4px 0 0 20px}
+.date{display:inline-block;background:var(--paper);border-radius:10px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--rose);background:var(--paper);color:var(--rose2);font:500 15px Mitr,sans-serif;cursor:pointer}
+.btn.pri{background:var(--rose);color:#fff}
+.eq{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.eq li{background:var(--soft);border-radius:10px;padding:4px 10px;font-size:15px}
+ul.gen{margin:0;padding-left:22px}ul.gen li{margin-bottom:4px}
+ol.tips{padding-left:22px;margin:0}ol.tips li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mut)}
+.warn{background:var(--nobg);border-radius:14px;padding:12px 16px;margin-top:12px}
+.empty{text-align:center;padding:24px;color:var(--mut)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:0 16px 32px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px 3px 8.5em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:12px;color:var(--mut);font-size:14px}.row{grid-template-columns:1fr}.hd svg{display:none}.it .top{grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"t i" "b b"}.ico{width:56px;height:56px}.bt button{flex:1}.steps li{padding-left:46px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-prone" viewBox="0 0 48 48"><path d="M4 40h40"/><circle cx="12" cy="22" r="6"/><path d="M17 26c3 2 6 3 10 3h10a4 4 0 0 1 0 8H12a4 4 0 0 1-2-7"/><path d="M14 31l-2 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 48 48"><path d="M4 24c8-12 32-12 40 0-8 12-32 12-40 0z"/><circle cx="24" cy="24" r="6"/><circle class="f" cx="24" cy="24" r="2.5"/></symbol>
+<symbol id="i-ear" viewBox="0 0 48 48"><path d="M14 30c0-13 4-20 12-20s12 6 12 12c0 6-6 8-6 13 0 5-4 7-8 7"/><path d="M22 23a4 4 0 0 1 8 0c0 3-3 4-3 6"/><path d="M6 18c-2 4-2 8 0 12"/></symbol>
+<symbol id="i-talk" viewBox="0 0 48 48"><path d="M9 8h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H22l-9 8v-8H9a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><circle class="f" cx="15" cy="20" r="2.2"/><circle class="f" cx="24" cy="20" r="2.2"/><circle class="f" cx="33" cy="20" r="2.2"/></symbol>
+<symbol id="i-smile" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle class="f" cx="17" cy="20" r="2.2"/><circle class="f" cx="31" cy="20" r="2.2"/><path d="M15 28c5 6 13 6 18 0"/></symbol>
+<symbol id="i-hand" viewBox="0 0 48 48"><path d="M17 25V12a3 3 0 0 1 6 0v10M23 21V9a3 3 0 0 1 6 0v12M29 21V12a3 3 0 0 1 6 0v14c0 10-6 16-13 16-5 0-9-3-11-7l-4-8a3 3 0 0 1 5-3l4 5"/></symbol>
+<symbol id="i-sit" viewBox="0 0 48 48"><circle cx="20" cy="9" r="5"/><path d="M20 14v16h12v10M20 20l-8 7M20 20l9 4M6 40h36"/></symbol>
+<symbol id="i-stand" viewBox="0 0 48 48"><circle cx="24" cy="8" r="5"/><path d="M24 13v16M24 29l-6 13M24 29l6 13M15 20l9-3 9 3M8 44h32"/></symbol>
+<symbol id="i-oneleg" viewBox="0 0 48 48"><circle cx="24" cy="8" r="5"/><path d="M24 13v16M24 29v14M24 29l9 3-3 7M13 18l11 2 11-2M14 44h20"/></symbol>
+<symbol id="i-run" viewBox="0 0 48 48"><circle cx="29" cy="8" r="5"/><path d="M27 14l-5 14M22 28l-9 5-2 6M22 28l8 5 3 9M26 18l9 5M26 18l-9 2-4 6"/></symbol>
+<symbol id="i-jump" viewBox="0 0 48 48"><circle cx="24" cy="7" r="5"/><path d="M24 12v13M15 12l9 6 9-6M24 25l-7 5 2 5M24 25l7 5-2 5M10 44h28M14 40l3-3M34 40l-3-3"/></symbol>
+<symbol id="i-ball" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="f" d="M24 17l7 5-3 8h-8l-3-8z"/><path d="M24 17V7M31 22l9-4M28 30l6 8M20 30l-6 8M17 22l-9-4"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 48 48"><rect x="7" y="28" width="15" height="14" rx="2"/><rect x="26" y="28" width="15" height="14" rx="2"/><rect x="16" y="11" width="15" height="14" rx="2"/></symbol>
+<symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13c-6-4-14-4-19-2v28c5-2 13-2 19 2 6-4 14-4 19-2V11c-5-2-13-2-19 2zM24 13v28"/></symbol>
+<symbol id="i-crayon" viewBox="0 0 48 48"><path d="M9 39l4-11L33 8l7 7-20 20zM13 28l7 7M28 13l7 7"/><path d="M6 44h20"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 48 48"><circle cx="13" cy="37" r="5"/><circle cx="35" cy="37" r="5"/><path d="M16 33L33 6M32 33L15 6"/></symbol>
+<symbol id="i-cup" viewBox="0 0 48 48"><path d="M9 14h24v13a12 12 0 0 1-24 0zM33 18h4a5 5 0 0 1 0 10h-4M15 6v4M21 4v6M27 6v4"/></symbol>
+<symbol id="i-spoon" viewBox="0 0 48 48"><ellipse cx="18" cy="15" rx="7" ry="10"/><path d="M18 25v18M32 6v37M28 6v9a4 4 0 0 0 8 0V6"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 48 48"><path d="M17 7L6 13l4 9 6-3v22h16V19l6 3 4-9-11-6c-2 4-12 4-14 0zM24 14v27"/><circle class="f" cx="24" cy="22" r="1.6"/><circle class="f" cx="24" cy="30" r="1.6"/></symbol>
+<symbol id="i-brush" viewBox="0 0 48 48"><path d="M6 42L28 20"/><rect x="26" y="10" width="16" height="9" rx="2" transform="rotate(-45 34 15)"/><path d="M30 8l-3 3M35 13l-3 3M40 18l-3 3"/></symbol>
+<symbol id="i-num" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="6"/><text x="24" y="30" text-anchor="middle">1+2</text></symbol>
+<symbol id="i-letter" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="5"/><text x="24" y="31" text-anchor="middle" style="font-size:20px">ก</text></symbol>
+<symbol id="i-puzzle" viewBox="0 0 48 48"><path d="M8 8h11a5 5 0 0 1 10 0h11v11a5 5 0 0 1 0 10v11H29a5 5 0 0 0-10 0H8V29a5 5 0 0 0 0-10z"/></symbol>
+<symbol id="i-people" viewBox="0 0 48 48"><circle cx="15" cy="10" r="5"/><circle cx="33" cy="10" r="5"/><path d="M15 15v14M33 15v14M15 21l9 4 9-4M15 29l-4 13M15 29l4 13M33 29l-4 13M33 29l4 13"/></symbol>
+<symbol id="i-wash" viewBox="0 0 48 48"><path d="M20 4c-5 7-8 11-8 15a8 8 0 0 0 16 0c0-4-3-8-8-15z"/><path d="M8 34c4-2 8 4 14 2s10 0 18 4M8 42h32"/></symbol>
+<symbol id="i-car" viewBox="0 0 48 48"><path d="M6 32V23a3 3 0 0 1 3-3l5-8h16l6 8h3a3 3 0 0 1 3 3v9z"/><circle cx="14" cy="34" r="4.5"/><circle cx="34" cy="34" r="4.5"/><path d="M2 20c3-2 3-6 0-8"/></symbol>
+<symbol id="i-doll" viewBox="0 0 48 48"><circle cx="24" cy="12" r="7"/><path d="M15 44l4-19h10l4 19zM19 28l-7 7M29 28l7 7M18 8c2-4 10-4 12 0"/></symbol>
+<symbol id="i-shapes" viewBox="0 0 48 48"><circle cx="14" cy="14" r="8"/><rect x="27" y="6" width="15" height="15" rx="2"/><path d="M24 26l10 17H14z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 48 48"><circle cx="16" cy="16" r="6"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M8 8l2 2M22 22l2 2M8 24l2-2M22 10l2-2"/><path d="M37 26a9 9 0 1 0 7 15 8 8 0 0 1-7-15z"/></symbol>
+</defs></svg>
+<nav class="top" aria-label="เมนูหลัก"><button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="brand" href="#child" data-go="child"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3" fill="#fff"/><rect x="4" y="2" width="4" height="20" rx="2" fill="#f9a8c4"/><path d="M14 17l-2.5-2.2a1.6 1.6 0 0 1 2.5-2 1.6 1.6 0 0 1 2.5 2z" fill="#d6336c"/></svg>สมุดประเมินพัฒนาการ</a>
+<div class="tnav"><a href="#child" data-go="child"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 2.5 6 2.5 8 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><span>ข้อมูลลูก</span></a><a href="#assess" data-go="assess"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>แบบประเมิน</span></a><a href="#res" data-go="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>ผลประเมิน</span></a><a href="#hist" data-go="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-9-1v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/></svg><span>บันทึกผล</span></a><a href="#howto" data-go="howto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>วิธีประเมิน</span></a></div></nav>
+<aside class="side" id="side" aria-label="เมนูด้านข้าง"><p class="sh">เมนู</p><a href="#child" data-go="child"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 2.5 6 2.5 8 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><span>ข้อมูลลูก</span></a><a href="#assess" data-go="assess"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>แบบประเมิน</span></a><a href="#res" data-go="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>ผลประเมิน</span></a><a href="#hist" data-go="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-9-1v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/></svg><span>บันทึกผล</span></a><a href="#howto" data-go="howto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>วิธีประเมิน</span></a><div class="mini" id="mini"></div></aside>
+<div class="scrim" id="scrim"></div>
+<header><div class="hd">
+<svg viewBox="0 0 110 110" aria-hidden="true">
+<rect x="14" y="10" width="78" height="92" rx="10" fill="#fff" opacity=".95"/>
+<rect x="14" y="10" width="14" height="92" rx="6" fill="#f9a8c4"/>
+<circle cx="60" cy="44" r="16" fill="#fde2ea"/><circle cx="60" cy="40" r="9" fill="#f4b8a0"/>
+<path d="M44 66c4-10 28-10 32 0z" fill="#f9a8c4"/>
+<path d="M60 84l-7-6a4 4 0 0 1 7-5 4 4 0 0 1 7 5z" fill="#d6336c"/>
+</svg>
+<div><h1>สมุดประเมินพัฒนาการลูกน้อย</h1>
+<p>พ่อแม่ประเมินลูกเองที่บ้าน ดูผลทันที พร้อมวิธีกระตุ้นพัฒนาการ ตามคู่มือเฝ้าระวังและส่งเสริมพัฒนาการเด็กปฐมวัย (DSPM) แรกเกิด – 6 ปี 6 เดือน</p></div>
+</div></header>
+
+<main>
+<section class="card" id="child">
+<h2>ข้อมูลลูก</h2>
+<div class="row">
+<div><label for="nm">ชื่อเล่นลูก (ไม่บังคับ)</label><input id="nm" placeholder="เช่น น้องข้าวหอม"></div>
+<div><label for="bd">วันเกิด</label><input id="bd" type="date"></div>
+<div><label for="td">วันที่ประเมิน</label><input id="td" type="date"></div>
+</div>
+<div class="age" id="age"><span>กรอกวันเกิดเพื่อคำนวณอายุ และเลือกช่วงอายุให้อัตโนมัติ</span></div>
+</section>
+
+<div id="appt"></div>
+
+<section class="card" id="assess">
+<h2>แบบประเมินตามช่วงอายุ</h2>
+<div class="chips" id="chips" role="tablist"></div>
+<p class="note">กรอบเส้นประ = ช่วงอายุที่ควรพาไปคัดกรองกับเจ้าหน้าที่สาธารณสุข (9, 18, 30, 42, 60 เดือน) · แตะ “วิธีฝึก” ใต้แต่ละข้อเพื่อดูวิธีกระตุ้น</p>
+<div id="form"></div>
+</section>
+
+<section class="card" id="hist">
+<h2>บันทึกผลการประเมิน</h2>
+<div id="hbody"></div>
+</section>
+
+<section class="card" id="howto">
+<h2>วิธีประเมินลูก</h2>
+<ol class="tips">
+<li>เลือกเวลาที่ลูกอารมณ์ดี ไม่ง่วง ไม่หิว และเตรียมของเล่นให้พร้อม</li>
+<li>ให้ลูกลองทำทีละข้อ ถ้า<b>ทำได้</b> กด “ผ่าน” ถ้า<b>ทำไม่ได้</b> กด “ไม่ผ่าน” ลองได้มากกว่า 1 ครั้ง</li>
+<li>เมื่อตอบครบทุกข้อ ผลการประเมินและสิ่งที่ควรทำต่อจะแสดงทันทีด้านล่างแบบประเมิน</li>
+</ol>
+<div class="warn"><b>ควรพาลูกไปพบแพทย์โดยเร็ว ไม่ต้องรอ 1 เดือน</b> หากลูกเคยทำสิ่งใดได้แล้วกลับทำไม่ได้ (ทักษะถดถอย) ไม่สบตา ไม่ตอบสนองต่อเสียง หรือพ่อแม่รู้สึกกังวลมาก</div>
+<p class="note">การนับอายุ: นับเป็นเดือนเต็ม เช่น ช่วงอายุ 7–8 เดือน หมายถึงตั้งแต่ 7 เดือน จนถึง 8 เดือน 29 วัน</p>
+</section>
+</main>
+<footer>ข้อประเมินจาก คู่มือเฝ้าระวังและส่งเสริมพัฒนาการเด็กปฐมวัย (DSPM) กระทรวงสาธารณสุข · วิธีฝึกเป็นแนวทางย่อ ดูรายละเอียดเพิ่มในคู่มือ DSPM<br>เว็บนี้ใช้ช่วยติดตามพัฒนาการเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ · ผลบันทึกไว้ในเครื่องนี้เท่านั้น</footer>
+
+<script>
+{
+const D=[["GM","ด้านการเคลื่อนไหว","#e8618c"],["FM","ด้านกล้ามเนื้อมัดเล็กและสติปัญญา","#f59e0b"],["RL","ด้านการเข้าใจภาษา","#22a06b"],["EL","ด้านการใช้ภาษา","#3b82f6"],["PS","ด้านการช่วยเหลือตัวเองและสังคม","#8b5cf6"]];
+const G=[
+{a:0,b:0,l:"แรกเกิด–1 เดือน",i:[
+[1,0,"ท่านอนคว่ำยกศีรษะและหันไปข้างใดข้างหนึ่งได้","ให้ลูกนอนคว่ำบนที่นอนที่แน่นขณะตื่น วันละหลายครั้ง ครั้งละสั้น ๆ ใช้หน้าพ่อแม่หรือของเล่นสีสดเรียกให้ยกและหันศีรษะ (ต้องมีผู้ใหญ่อยู่ด้วยเสมอ)"],
+[2,1,"มองตามถึงกึ่งกลางลำตัว","ถือของเล่นสีสด เช่น ผ้าสีแดง ห่างหน้าลูกประมาณ 30 ซม. รอให้ลูกจ้อง แล้วค่อย ๆ เลื่อนจากด้านข้างมาที่กึ่งกลางลำตัว"],
+[3,2,"สะดุ้งหรือเคลื่อนไหวร่างกายเมื่อได้ยินเสียงพูดระดับปกติ","พูดคุยกับลูกบ่อย ๆ ด้วยเสียงปกติ ทั้งจากด้านหน้าและด้านข้าง สังเกตว่าลูกขยับตัวหรือหยุดนิ่งฟัง"],
+[4,3,"ส่งเสียงอ้อแอ้","อุ้มลูกสบตา พูดคุยและทำเสียงอ้อแอ้ให้ฟัง เมื่อลูกส่งเสียง ให้ทำเสียงตอบทันที"],
+[5,4,"มองจ้องหน้าได้นาน 1–2 วินาที","ก้มหน้าห่างลูกประมาณ 30 ซม. สบตา ยิ้ม และพูดคุย โดยเฉพาะขณะให้นมหรืออาบน้ำ"]]},
+{a:1,b:2,l:"1–2 เดือน",i:[
+[6,0,"ท่านอนคว่ำ ยกศีรษะตั้งขึ้นได้ 45 องศา นาน 3 วินาที","ให้นอนคว่ำบนที่นอนหรือบนอกพ่อแม่ เขย่าของเล่นมีเสียงด้านหน้าให้ยกศีรษะสูงขึ้น ค่อย ๆ เพิ่มเวลาทีละน้อย"],
+[7,1,"มองตามผ่านกึ่งกลางลำตัว","เลื่อนของเล่นสีสดช้า ๆ จากข้างหนึ่งผ่านกึ่งกลางไปอีกข้างหนึ่ง ถ้าลูกละสายตาให้หยุดรอแล้วเริ่มใหม่"],
+[8,2,"มองหน้าผู้พูดคุยได้นาน 5 วินาที","พูดคุยตรงหน้าลูกบ่อย ๆ ทำหน้าตาและน้ำเสียงหลากหลาย ให้ลูกจ้องหน้านานขึ้น"],
+[9,3,"ทำเสียงในลำคอ (เสียง “อู” “อา” หรือ “อือ”) อย่างชัดเจน","ทำเสียง อู อา อือ ให้ลูกฟังช้า ๆ แล้วเว้นจังหวะรอให้ลูกทำเสียงตอบ เมื่อลูกทำได้ให้ยิ้มชม"],
+[10,4,"ยิ้มตอบหรือส่งเสียงตอบได้ เมื่อพ่อแม่หรือผู้ประเมินยิ้มและพูดคุยด้วย","ยิ้มและพูดคุยกับลูกบ่อย ๆ สัมผัสแก้มเบา ๆ เมื่อลูกยิ้มให้ยิ้มตอบและชม"]]},
+{a:3,b:4,l:"3–4 เดือน",i:[
+[11,0,"ท่านอนคว่ำยกศีรษะและอกพ้นพื้น","ให้นอนคว่ำ วางของเล่นด้านหน้าในระดับสูงขึ้นเรื่อย ๆ ให้ลูกยันแขนยกอกขึ้นมอง"],
+[12,1,"มองตามสิ่งของที่เคลื่อนที่ได้เป็นมุม 180 องศา","เลื่อนของเล่นเป็นครึ่งวงกลมจากซ้ายสุดไปขวาสุดช้า ๆ ห่างหน้าลูกประมาณ 30 ซม."],
+[13,2,"หันตามเสียงได้","เขย่ากรุ๋งกริ๋งหรือเรียกจากด้านข้างที่ลูกมองไม่เห็น ถ้าไม่หัน ให้ค่อย ๆ ช่วยหันหน้าไปหาเสียง"],
+[14,3,"ทำเสียงสูง ๆ ต่ำ ๆ เพื่อแสดงความรู้สึก","พูดคุยและร้องเพลงด้วยเสียงสูงต่ำ เล่นทำเสียงโต้ตอบกับลูกสลับกันไปมา"],
+[15,4,"ยิ้มทักคนที่คุ้นเคย","ให้คนในบ้านเข้ามาทักทาย ยิ้ม และเรียกชื่อลูกบ่อย ๆ"]]},
+{a:5,b:6,l:"5–6 เดือน",i:[
+[16,0,"ยันตัวขึ้นจากท่านอนคว่ำโดยเหยียดแขนตรงทั้งสองข้างได้","ให้นอนคว่ำ ล่อด้วยของเล่นที่อยู่สูงกว่าศีรษะ ช่วยจัดแขนให้เหยียดตรงยันพื้น"],
+[17,1,"เอื้อมมือหยิบและถือวัตถุไว้ขณะอยู่ในท่านอนหงาย","ยื่นของเล่นที่จับง่ายเหนืออกลูกให้คว้า ถ้ายังไม่คว้า ให้จับมือลูกไปแตะของเล่นก่อน"],
+[18,2,"หันตามเสียงเรียก","เรียกชื่อลูกจากด้านข้างหรือด้านหลังด้วยเสียงปกติ เมื่อหันมาให้ยิ้มและชม"],
+[19,3,"เลียนแบบการเล่นทำเสียงได้","ทำเสียงง่าย ๆ เช่น จุ๊บ ๆ บรึ๋น มา มา ให้ลูกเลียน สลับกันทำเหมือนคุยกัน"],
+[20,4,"สนใจฟังคนพูดและมองไปที่ของเล่นที่ผู้ทดสอบเล่นกับเด็ก","เล่นของเล่นพร้อมพูดเล่าให้ลูกฟัง ชวนให้มองตามของเล่น"]]},
+{a:7,b:8,l:"7–8 เดือน",i:[
+[21,0,"นั่งได้มั่นคง และเอี้ยวตัวใช้มือเล่นได้อย่างอิสระ","จับลูกนั่งบนพื้น วางของเล่นรอบตัวให้เอี้ยวตัวหยิบ วางหมอนกันล้มรอบตัว"],
+[22,0,"ยืนเกาะเครื่องเรือนสูงระดับอกได้","จับให้ยืนเกาะโซฟาหรือโต๊ะเตี้ยระดับอก วางของเล่นบนโต๊ะเพื่อดึงความสนใจ"],
+[23,1,"จ้องมองไปที่หนังสือพร้อมกับผู้ใหญ่นาน 2–3 วินาที","อุ้มนั่งตัก เปิดหนังสือภาพใหญ่สีสด ชี้ภาพและเล่าสั้น ๆ ทุกวัน"],
+[24,2,"หันตามเสียงเรียกชื่อ","เรียกชื่อลูกบ่อย ๆ ทั้งเวลาเล่นและก่อนทำกิจวัตร เมื่อหันมาให้ชม"],
+[25,3,"เลียนเสียงพูดคุย","พูดคำสั้น ๆ ซ้ำ ๆ เช่น ปะ ปะ มา มา หม่ำ ให้ลูกเลียน"],
+[26,4,"เล่นจ๊ะเอ๋ได้ และมองหาหน้าของผู้เล่นได้ถูกทิศทาง","ใช้ผ้าปิดหน้าตัวเองแล้วเปิดพร้อมพูด “จ๊ะเอ๋” เปลี่ยนทิศที่โผล่ออกมาให้ลูกมองหา"]]},
+{a:9,b:9,l:"9 เดือน",s:1,i:[
+[27,0,"ลุกขึ้นนั่งได้จากท่านอน","จากท่านอนหงาย ช่วยให้ลูกพลิกตะแคงแล้วยันแขนลุกขึ้นนั่ง ค่อย ๆ ลดการช่วยลง"],
+[28,0,"ยืนอยู่ได้โดยใช้มือเกาะเครื่องเรือนสูงระดับอก","ฝึกยืนเกาะโต๊ะหรือโซฟา วางของเล่นบนโต๊ะ ค่อย ๆ เพิ่มเวลายืน"],
+[29,1,"หยิบก้อนไม้จากพื้นและถือไว้มือละชิ้น","ให้ลูกถือของเล่นชิ้นแรก แล้วยื่นชิ้นที่สองให้อีกมือหนึ่ง"],
+[30,1,"ใช้นิ้วหัวแม่มือและนิ้วอื่น ๆ หยิบของขึ้นจากพื้น","วางของชิ้นเล็กที่กินได้ เช่น ข้าวพอง ให้ลูกหยิบ ผู้ใหญ่ดูแลใกล้ชิดเพื่อไม่ให้สำลัก"],
+[31,2,"ทำตามคำสั่งง่าย ๆ เมื่อใช้ท่าทางประกอบ","พูด “มานี่” พร้อมกวักมือ หรือ “บ๊ายบาย” พร้อมโบกมือ ให้ลูกทำตาม"],
+[32,3,"รู้จักการปฏิเสธด้วยการแสดงท่าทาง","ทำให้ดูว่าเวลาไม่เอาให้ส่ายหน้าหรือผลักออก ถามลูกว่า “เอาไหม” แล้วรอให้ตอบด้วยท่าทาง"],
+[33,3,"เลียนเสียงคำพูดที่คุ้นเคยได้อย่างน้อย 1 เสียง","พูดคำที่ลูกได้ยินบ่อย เช่น หม่ำ ป๊ะ แม่ ซ้ำ ๆ ให้ลูกเลียน"],
+[34,4,"ใช้นิ้วหยิบอาหารกินได้","ให้อาหารนิ่มชิ้นเล็กพอดีคำ ให้ลูกหยิบกินเอง ยอมให้เลอะได้"]],e:["ก้อนไม้สี่เหลี่ยม 2 ก้อน","ขนมหรือของชิ้นเล็ก","ลูกเขย่า","ลูกบอล"]},
+{a:10,b:12,l:"10–12 เดือน",i:[
+[35,0,"ยืนนาน 2 วินาที","ให้ยืนเกาะ แล้วค่อย ๆ ปล่อยมือทีละน้อย ยื่นของเล่นให้ถือสองมือเพื่อให้ยืนเอง"],
+[36,1,"จีบนิ้วมือเพื่อหยิบของชิ้นเล็ก","ให้หยิบของชิ้นเล็กที่กินได้ด้วยปลายนิ้วโป้งกับนิ้วชี้ ดูแลไม่ให้สำลัก"],
+[37,2,"โบกมือหรือตบมือตามคำสั่ง","ร้องเพลงตบมือ และบ๊ายบายเมื่อมีคนกลับ ทำให้ดูแล้วให้ลูกทำตาม"],
+[38,3,"แสดงความต้องการโดยทำท่าทางหรือเปล่งเสียง","เมื่อลูกอยากได้ของ รอให้ลูกชี้หรือส่งเสียงก่อนแล้วค่อยให้ อย่าเดาใจให้ทันที"],
+[39,4,"เล่นสิ่งของตามประโยชน์ของสิ่งของได้","ให้ลูกเล่นของจริง เช่น หวี แปรง ถ้วย แล้วทำให้ดูว่าใช้อย่างไร"]]},
+{a:13,b:15,l:"13–15 เดือน",i:[
+[40,0,"ยืนอยู่ตามลำพังได้นานอย่างน้อย 10 วินาที","ฝึกยืนเองบนพื้นเรียบ ชวนเล่นส่งของหรือร้องเพลงขณะยืน"],
+[41,1,"ขีดเขียน (เป็นเส้น) บนกระดาษได้","ให้จับสีเทียนแท่งใหญ่ ขีดเส้นให้ดูแล้วให้ลูกทำตาม"],
+[42,2,"เลือกวัตถุตามคำสั่งได้ถูกต้อง 2 ชนิด","วางของ 2 อย่าง ถามว่า “บอลอยู่ไหน” “ตุ๊กตาอยู่ไหน” เมื่อหยิบถูกให้ชม"],
+[43,3,"พูดคำพยางค์เดียว (คำโดด) ได้ 2 คำ","พูดชื่อสิ่งของรอบตัวสั้น ๆ ชัด ๆ ซ้ำ ๆ เช่น นม น้ำ รอให้ลูกพูดก่อนให้ของ"],
+[44,4,"เลียนแบบท่าทางการทำงานบ้าน","ชวนลูกช่วยกวาดบ้าน เช็ดโต๊ะ ด้วยของจริงขนาดเล็ก"]]},
+{a:16,b:17,l:"16–17 เดือน",i:[
+[45,0,"เดินลากของเล่นหรือสิ่งของได้","ผูกเชือกกับรถของเล่นหรือกล่อง ให้ลูกเดินลาก"],
+[46,1,"ขีดเขียนได้เอง","เตรียมกระดาษแผ่นใหญ่และสีเทียน ให้ลูกขีดเขียนอิสระทุกวัน"],
+[47,2,"ทำตามคำสั่งง่าย ๆ โดยไม่มีท่าทางประกอบ","สั่งสั้น ๆ เช่น “เอาตุ๊กตามาให้แม่” โดยไม่ชี้ ถ้าไม่ทำค่อยใช้ท่าทางช่วย"],
+[48,3,"ตอบชื่อวัตถุได้ถูกต้อง","ชี้ของแล้วถาม “นี่อะไร” ถ้าไม่ตอบ ให้บอกชื่อแล้วให้ลูกพูดตาม"],
+[49,4,"เล่นการใช้สิ่งของตามหน้าที่ได้มากขึ้นด้วยความสัมพันธ์ของ 2 สิ่งขึ้นไป","เล่นป้อนข้าวตุ๊กตาด้วยช้อนและถ้วย หรือให้ตุ๊กตานั่งรถ"]]},
+{a:18,b:18,l:"18 เดือน",s:1,i:[
+[50,0,"วิ่งได้","พาเล่นวิ่งไล่จับในที่โล่งและปลอดภัย"],
+[51,0,"เดินถือลูกบอลไปได้ไกล 3 เมตร","ให้ลูกถือบอลเดินมาส่งให้พ่อแม่ที่ยืนห่างออกไป"],
+[52,1,"เปิดหน้าหนังสือที่ทำด้วยกระดาษแข็งทีละแผ่นได้เอง","อ่านหนังสือภาพกระดาษแข็งด้วยกัน ให้ลูกเป็นคนพลิกหน้า"],
+[53,1,"ต่อก้อนไม้ 2 ชั้น","ต่อก้อนไม้ให้ดู แล้วจับมือลูกช่วยวางซ้อน ค่อย ๆ ลดการช่วย"],
+[54,2,"เลือกวัตถุตามคำสั่งได้ถูกต้อง 3 ชนิด","วางของ 3 อย่าง ถามให้หยิบทีละอย่าง สลับตำแหน่งไปเรื่อย ๆ"],
+[55,2,"ชี้อวัยวะได้ 1 ส่วน","เล่น “ตาอยู่ไหน จมูกอยู่ไหน” ชี้ของตัวเองให้ดูก่อน"],
+[56,3,"พูดเลียนคำที่เด่นหรือคำสุดท้ายของคำพูด","พูดประโยคสั้น ๆ เน้นคำท้าย เช่น “กินนม” แล้วรอให้ลูกพูดตาม"],
+[57,3,"พูดเป็นคำ ๆ ได้ 4 คำ เรียกชื่อสิ่งของหรือทักทาย (ต้องไม่ใช่คำว่าพ่อ แม่ ชื่อคนคุ้นเคย หรือชื่อสัตว์เลี้ยงในบ้าน)","เรียกชื่อสิ่งของรอบตัวซ้ำ ๆ ทุกวัน ฝึกทักทาย สวัสดี บ๊ายบาย"],
+[58,4,"สนใจและมองตามสิ่งที่ผู้ใหญ่ชี้ที่อยู่ไกลออกไปประมาณ 3 เมตร","ชี้ของที่อยู่ไกล เช่น “ดูนกสิ” ชวนลูกมองตามบ่อย ๆ"],
+[59,4,"ดื่มน้ำจากถ้วยโดยไม่หก","ฝึกถือถ้วยมีหูจับสองมือ ใส่น้ำน้อย ๆ ก่อน"]],e:["ก้อนไม้ 2 ก้อน","ลูกบอล","ตุ๊กตา","รถของเล่น","หนังสือภาพกระดาษแข็ง","ถ้วยมีหูจับ"]},
+{a:19,b:24,l:"19–24 เดือน",i:[
+[60,0,"เหวี่ยงขาเตะลูกบอลได้","เล่นเตะบอลไปมาด้วยกัน จับมือช่วยทรงตัวในช่วงแรก"],
+[61,1,"ต่อก้อนไม้ 4 ชั้น","เล่นต่อก้อนไม้เป็นหอคอยด้วยกัน เพิ่มจำนวนชั้นทีละชั้น"],
+[62,2,"เลือกวัตถุตามคำสั่ง (ตัวเลือก 4 ชนิด)","วางของ 4 อย่าง ให้หยิบตามที่บอก สลับตำแหน่งบ่อย ๆ"],
+[63,3,"เลียนคำพูดที่เป็นวลีประกอบด้วยคำ 2 คำขึ้นไป","เมื่อลูกพูดคำเดียว ให้พูดขยายเป็นสองคำ เช่น ลูกพูด “ข้าว” พ่อแม่พูด “กินข้าว”"],
+[64,4,"ใช้ช้อนตักอาหารกินเองได้","ให้ลูกตักอาหารกินเองทุกมื้อ ใช้ช้อนและถ้วยขนาดเหมาะมือ ยอมให้เลอะ"]]},
+{a:25,b:29,l:"25–29 เดือน",i:[
+[65,0,"กระโดดเท้าพ้นพื้นทั้ง 2 ข้าง","จับสองมือลูกแล้วกระโดดพร้อมกัน ทำเป็นเกมกระโดดเหมือนกบ"],
+[66,1,"แก้ปัญหาง่าย ๆ โดยใช้เครื่องมือด้วยตัวเอง","วางของเล่นไว้ไกลเกินเอื้อม ให้ลูกใช้ไม้หรือดึงผ้าที่รองอยู่เพื่อเอาของมา"],
+[67,2,"ชี้อวัยวะ 7 ส่วน","ร้องเพลงอวัยวะพร้อมชี้ ตอนอาบน้ำให้บอกชื่ออวัยวะที่กำลังถู"],
+[68,3,"พูดตอบรับและปฏิเสธได้","ถามคำถามที่ตอบ เอา/ไม่เอา ใช่/ไม่ใช่ บ่อย ๆ ในชีวิตประจำวัน"],
+[69,4,"ล้างและเช็ดมือได้เอง","ล้างมือด้วยกันก่อนกินข้าว ทำให้ดูทีละขั้น แล้วให้ลูกทำเอง"]]},
+{a:30,b:30,l:"30 เดือน",s:1,i:[
+[70,0,"กระโดดข้ามเชือกบนพื้นไปข้างหน้าได้","วางเชือกบนพื้น จับมือกระโดดข้ามด้วยกัน แล้วให้กระโดดเอง"],
+[71,0,"ขว้างลูกบอลขนาดเล็กได้โดยยกมือขึ้นเหนือศีรษะ","ทำท่าขว้างบอลเหนือศีรษะให้ดู เล่นขว้างบอลใส่ตะกร้า"],
+[72,1,"ต่อก้อนไม้สี่เหลี่ยมลูกบาศก์เป็นหอสูงได้ 8 ก้อน","เล่นต่อก้อนไม้แข่งกันให้สูงขึ้นทุกวัน"],
+[73,1,"ยื่นวัตถุให้ผู้ทดสอบได้ 1 ชิ้นตามคำบอก (รู้จำนวนเท่ากับ 1)","ขอของจากลูก “หยิบส้มให้แม่ 1 ลูก” ในชีวิตประจำวัน"],
+[74,2,"สนใจฟังนิทานได้นาน 5 นาที","อ่านนิทานภาพทุกวัน เช่น ก่อนนอน ชวนลูกชี้ภาพและคุยเรื่องในหนังสือ"],
+[75,2,"วางวัตถุไว้ “ข้างบน” และ “ข้างใต้” ตามคำสั่งได้","เล่นซ่อนของบนโต๊ะ ใต้โต๊ะ ใช้คำว่าข้างบน ข้างใต้ บ่อย ๆ"],
+[76,3,"พูดติดต่อกัน 2 คำขึ้นไปอย่างมีความหมาย โดยใช้คำกริยาได้ถูกต้องอย่างน้อย 4 กริยา","พูดบรรยายสิ่งที่ลูกกำลังทำ เช่น “น้องกินข้าว” “น้องวิ่ง” แล้วให้ลูกพูดตาม"],
+[77,4,"ร้องเพลงได้บางคำหรือร้องเพลงคลอตามทำนอง","ร้องเพลงเด็กพร้อมทำท่าทางซ้ำ ๆ เว้นคำให้ลูกร้องต่อ"],
+[78,4,"รู้จักรอให้ถึงรอบของตนเองในการเล่น โดยมีผู้ใหญ่คอยบอก","เล่นเกมผลัดกันเล่น เช่น โยนบอลคนละที บอกว่า “ตาแม่ ตาหนู”"]],e:["เชือก","ลูกบอลเล็ก","ถ้วย","หนังสือนิทาน","ตุ๊กตา","ก้อนไม้ 8 ก้อน"]},
+{a:31,b:36,l:"31–36 เดือน",i:[
+[79,0,"ยืนขาเดียว 1 วินาที","จับมือลูกให้ยกขาข้างหนึ่ง เล่นท่านกกระสา ค่อย ๆ ปล่อยมือ"],
+[80,1,"เลียนแบบลากเส้นเป็นวงต่อเนื่องกัน","วาดเส้นวนเป็นก้นหอยให้ดู แล้วให้ลูกวาดตาม"],
+[81,2,"นำวัตถุ 2 ชนิดในห้องมาให้ได้ตามคำสั่ง","สั่ง “ไปเอาแปรงกับหวีมาให้แม่” ในชีวิตประจำวัน"],
+[82,3,"พูดติดต่อกัน 3–4 คำได้อย่างน้อย 4 ความหมาย","ชวนคุยถามตอบ และพูดขยายประโยคของลูกให้ยาวขึ้น"],
+[83,4,"ใส่กางเกงได้เอง","ให้นั่งใส่กางเกงเอวยางยืด สอนสอดขาทีละข้างแล้วดึงขึ้น"]]},
+{a:37,b:41,l:"37–41 เดือน",i:[
+[84,0,"ยืนขาเดียว 3 วินาที","เล่นเกมยืนขาเดียวแข่งกัน นับ 1 2 3 ด้วยกัน"],
+[85,1,"เลียนแบบวาดรูปวงกลม","วาดวงกลมให้ดู แล้วให้ลูกวาดตาม จับมือช่วยในช่วงแรก"],
+[86,2,"ทำตามคำสั่งต่อเนื่องได้ 2 กริยากับวัตถุ 2 ชนิด","สั่ง 2 ขั้นตอน เช่น “เอาตุ๊กตาไปวางบนเก้าอี้ แล้วเอาบอลมาให้แม่”"],
+[87,3,"ถามคำถามได้ 4 แบบ เช่น ใคร อะไร ที่ไหน ทำไม","เป็นตัวอย่างตั้งคำถามแบบต่าง ๆ และตอบทุกคำถามของลูกอย่างใจเย็น"],
+[88,4,"ทำตามกฎในการเล่นเป็นกลุ่มได้โดยมีผู้ใหญ่แนะนำ","เล่นเกมง่าย ๆ ที่มีกติกากับพี่น้องหรือเพื่อน เช่น มอญซ่อนผ้า"],
+[89,4,"ช่วยทำงานขั้นตอนเดียวได้เอง","ให้ช่วยงานง่าย ๆ เช่น เก็บของเล่นใส่ตะกร้า เอาผ้าใส่ตะกร้า"]]},
+{a:42,b:42,l:"42 เดือน",s:1,i:[
+[90,0,"ยืนขาเดียว 5 วินาที","ฝึกยืนขาเดียวทีละข้าง นับให้นานขึ้นเรื่อย ๆ"],
+[91,0,"ใช้แขนรับลูกบอลได้","โยนบอลลูกใหญ่ในระยะใกล้ให้ลูกใช้แขนโอบรับ"],
+[92,1,"แยกรูปทรงเรขาคณิตได้ 3 แบบ","เล่นบล็อกหยอดรูปทรง แยกของรูปวงกลม สี่เหลี่ยม สามเหลี่ยม"],
+[93,1,"ประกอบชิ้นส่วนของรูปภาพที่ถูกตัดออกเป็น 3 ชิ้นได้","ตัดรูปภาพจากกล่องหรือปฏิทินเป็น 3 ชิ้น ให้ลูกต่อกลับ"],
+[94,1,"เขียนรูปวงกลมตามแบบได้","วาดวงกลมเป็นแบบไว้ แล้วให้ลูกวาดเองข้าง ๆ"],
+[95,2,"วางวัตถุไว้ข้างหน้าและข้างหลังได้ตามคำสั่ง","เล่นวางตุ๊กตาไว้ข้างหน้า ข้างหลังเก้าอี้ ใช้คำนี้บ่อย ๆ"],
+[96,2,"เลือกจัดกลุ่มวัตถุตามประเภทภาพเสื้อผ้าได้","ให้ช่วยแยกเสื้อ กางเกง ถุงเท้า ตอนพับผ้า"],
+[97,3,"พูดถึงเหตุการณ์ที่เพิ่งผ่านไปใหม่ ๆ ได้","ถามลูกทุกวัน “วันนี้ไปไหนมา” “กินอะไร” แล้วฟังอย่างตั้งใจ"],
+[98,3,"พูด “ขอ” หรือ “ขอบคุณ” หรือ “ให้” ได้เอง","ผู้ใหญ่เป็นตัวอย่างพูดขอ ขอบคุณ ทุกครั้ง และชมเมื่อลูกพูด"],
+[99,4,"บอกเพศของตนเองได้ถูกต้อง","คุยกับลูกเรื่องตัวเอง เช่น “หนูเป็นผู้หญิง” “พ่อเป็นผู้ชาย”"],
+[100,4,"ใส่เสื้อผ่าหน้าได้เองโดยไม่ต้องติดกระดุม","ฝึกสอดแขนทีละข้างกับเสื้อผ่าหน้าตัวหลวม ๆ"]],e:["ชุดรูปทรงเรขาคณิต","ภาพตัดต่อ 3 ชิ้น","ตุ๊กตา","ลูกบอล","ก้อนไม้","กระดาษและดินสอ","บัตรภาพสัตว์ อาหาร เสื้อผ้า"]},
+{a:43,b:48,l:"43–48 เดือน",i:[
+[101,0,"กระโดดขาเดียวได้อย่างน้อย 2 ครั้ง","จับมือลูกกระโดดขาเดียว เล่นตั้งเตอย่างง่าย"],
+[102,1,"ตัดกระดาษรูปสี่เหลี่ยมจัตุรัสขนาด 10 ซม. ออกเป็น 2 ชิ้น (ใช้กรรไกรปลายมน)","ฝึกใช้กรรไกรปลายมนตัดกระดาษแถบเล็ก ๆ ก่อน ผู้ใหญ่ดูแลใกล้ชิด"],
+[103,1,"เลียนแบบวาดรูป + (กากบาท)","วาดเส้นตั้งและเส้นนอนให้ดู แล้วรวมเป็นกากบาท ให้ลูกวาดตาม"],
+[104,2,"เลือกวัตถุที่มีขนาดใหญ่กว่าและเล็กกว่า","เปรียบเทียบของในบ้าน “ลูกไหนใหญ่กว่า” “อันไหนเล็กกว่า”"],
+[105,3,"พูดเป็นประโยค 3 คำติดต่อกัน โดยมีความหมายและเหมาะสมกับโอกาสได้","ชวนคุยเป็นประโยค และให้ลูกเล่าภาพในหนังสือ"],
+[106,4,"ใส่กระดุมขนาดใหญ่อย่างน้อย 2 ซม. ได้เอง 3 เม็ด","ฝึกติดกระดุมเม็ดใหญ่บนเสื้อที่วางบนโต๊ะก่อน แล้วค่อยฝึกบนตัว"]]},
+{a:49,b:54,l:"49–54 เดือน",i:[
+[107,0,"กระโดดสองเท้าพร้อมกันไปด้านข้างและถอยหลังได้","เล่นเกมกระโดดตามคำสั่ง ไปข้าง ถอยหลัง ข้ามเส้นบนพื้น"],
+[108,1,"ประกอบชิ้นส่วนของรูปภาพที่ตัดออกเป็นส่วน ๆ 8 ชิ้นได้","เล่นจิ๊กซอว์ภาพง่าย ๆ เพิ่มจำนวนชิ้นทีละน้อย"],
+[109,2,"เลือกรูปภาพที่แสดงเวลากลางวัน กลางคืน","คุยถึงกิจกรรมตามเวลา “กลางวันเราไปโรงเรียน กลางคืนเรานอน”"],
+[110,3,"ตอบคำถามได้ถูกต้องเมื่อถามว่า “ถ้ารู้สึกร้อน” “ไม่สบาย” “หิว” จะทำอย่างไร","ถาม–ตอบในสถานการณ์จริง เช่น ตอนลูกหิวถามว่า “หิวแล้วต้องทำอย่างไร”"],
+[111,4,"ทำความสะอาดตนเองหลังจากอุจจาระได้","สอนวิธีเช็ดหรือล้างก้นทีละขั้น และล้างมือทุกครั้งหลังเข้าห้องน้ำ"]]},
+{a:55,b:59,l:"55–59 เดือน",i:[
+[112,0,"เดินต่อส้นเท้า","ติดเทปเป็นเส้นตรงบนพื้น ให้เดินเอาส้นเท้าชนปลายเท้า"],
+[113,1,"จับดินสอได้ถูกต้อง","สอนจับดินสอด้วยนิ้วโป้ง นิ้วชี้ และนิ้วกลาง ระบายสีและลากเส้นบ่อย ๆ"],
+[114,2,"เลือกสีได้ 8 สีตามคำสั่ง","เล่นหาของตามสี “หาของสีแดงในบ้าน” ระบายสีและเรียกชื่อสี"],
+[115,3,"ผลัดกันพูดคุยกับเพื่อนในกลุ่ม","ให้ลูกได้เล่นและคุยกับเพื่อน ฝึกฟังและรอให้ถึงตาตัวเองพูด"],
+[116,4,"เล่นเลียนแบบบทบาทของผู้ใหญ่ได้","เล่นบทบาทสมมติ เช่น ขายของ หมอ ครู ด้วยกัน"]]},
+{a:60,b:60,l:"60 เดือน (5 ปี)",s:1,i:[
+[117,0,"เดินต่อเท้าเป็นเส้นตรงไปข้างหน้าได้","ฝึกเดินต่อเท้าบนเส้นเทปให้ไกลขึ้นเรื่อย ๆ"],
+[118,1,"ลอกรูปสี่เหลี่ยม □","วาดสี่เหลี่ยมเป็นแบบ ให้ลูกลอกตาม ลากทีละด้าน"],
+[119,1,"วาดรูปคนได้ 6 ส่วน","วาดรูปคนด้วยกัน บอกชื่อส่วนต่าง ๆ หัว ตัว แขน ขา ตา ปาก"],
+[120,2,"จับใจความเมื่อฟังนิทานหรือเรื่องเล่า","อ่านนิทานแล้วถาม ใครทำอะไร เกิดอะไรขึ้น"],
+[121,2,"นับก้อนไม้ 5 ก้อน","นับของในชีวิตประจำวัน ชี้ทีละชิ้นพร้อมนับ"],
+[122,3,"อ่านออกเสียงพยัญชนะได้ถูกต้อง 5 ตัว ได้แก่ “ก” “ง” “ด” “น” “ย”","ทำบัตรพยัญชนะ เล่นเกมหยิบบัตรแล้วอ่าน ชี้ตัวอักษรบนป้ายหรือหนังสือ"],
+[123,3,"รู้จักพูดอย่างมีเหตุผล","ชวนคุยและถาม “ทำไม” ฟังเหตุผลของลูกและช่วยเรียบเรียง"],
+[124,4,"แสดงความเห็นอกเห็นใจเมื่อเห็นเพื่อนเจ็บหรือไม่สบาย","ชวนคุยถึงความรู้สึกของคนอื่น และเป็นตัวอย่างการปลอบใจ"]],e:["บัตรรูปสี่เหลี่ยม","กระดาษและดินสอ","หนังสือนิทาน","ก้อนไม้ 5 ก้อน","บัตรพยัญชนะ ก ง ด น ย"]},
+{a:61,b:66,l:"61–66 เดือน",i:[
+[125,0,"กระโดดขาเดียวไปข้างหน้า 4 ครั้ง ทีละข้าง","เล่นตั้งเต กระโดดขาเดียวไปข้างหน้าสลับข้าง"],
+[126,1,"ตัดกระดาษเส้นตรงต่อเนื่อง ยาว 15 ซม.","ลากเส้นตรงบนกระดาษ ให้ลูกตัดตามเส้นด้วยกรรไกรปลายมน"],
+[127,2,"บวกเลขเบื้องต้น ผลลัพธ์ไม่เกิน 10","ใช้ของจริงนับรวม เช่น ส้ม 2 ลูกกับ 3 ลูก รวมเป็นกี่ลูก"],
+[128,3,"อธิบายหน้าที่หรือคุณสมบัติของสิ่งของได้อย่างน้อย 6 ชนิด","ถาม “ช้อนใช้ทำอะไร” “ไฟร้อนหรือเย็น” กับของรอบตัว"],
+[129,4,"ช่วยงานบ้าน","มอบหมายงานบ้านง่าย ๆ ประจำ เช่น จัดรองเท้า รดน้ำต้นไม้"]]},
+{a:67,b:72,l:"67–72 เดือน",i:[
+[130,0,"วิ่งหลบหลีกสิ่งกีดขวางได้","เล่นวิ่งซิกแซกหลบเก้าอี้หรือกรวย"],
+[131,1,"ลอกรูปสามเหลี่ยม","วาดสามเหลี่ยมเป็นแบบ ให้ลอกตาม ลากทีละด้าน"],
+[132,2,"ลบเลข","ใช้ของจริง มี 5 ชิ้น หยิบออก 2 ชิ้น เหลือกี่ชิ้น"],
+[133,3,"บอกชื่อสิ่งของได้ 3 หมวด ได้แก่ สัตว์ เสื้อผ้า อาหาร","เล่นเกมผลัดกันบอกชื่อสัตว์ อาหาร เสื้อผ้า ให้ได้มากที่สุด"],
+[134,4,"แปรงฟันได้ทั่วทั้งปาก","ให้ลูกแปรงเองหน้ากระจกทุกซี่ แล้วผู้ใหญ่แปรงซ้ำให้สะอาด"]]},
+{a:73,b:78,l:"73–78 เดือน",i:[
+[135,0,"เคลื่อนไหวร่างกายตามที่ตกลงกันให้คู่กับสัญญาณเสียงที่ผู้ใหญ่ทำขึ้น 2 ชนิดต่อกัน","ตกลงสัญญาณ เช่น ตบมือ 1 ครั้งให้กระโดด เคาะโต๊ะให้นั่ง แล้วเล่นต่อเนื่อง"],
+[136,1,"เขียนชื่อตนเองได้ถูกต้อง","เขียนชื่อลูกเป็นแบบ ให้ลอกตามทุกวัน แล้วค่อยให้เขียนเอง"],
+[137,2,"อ่านหนังสือที่มีภาพอย่างต่อเนื่องจนจบ และเล่าได้ว่าเป็นเรื่องอะไร","อ่านหนังสือภาพด้วยกันทุกวัน แล้วให้ลูกเล่าเรื่องกลับ"],
+[138,3,"คิดเชิงเหตุผลและอธิบายได้","ถามคำถาม “ถ้า…จะเกิดอะไรขึ้น” “ทำไมถึงเป็นแบบนั้น” ให้ลูกอธิบาย"],
+[139,4,"ทำงานที่ได้รับมอบหมายจนสำเร็จด้วยตนเอง","มอบหมายงานที่ทำได้จริง ให้ทำจนเสร็จ และชมความพยายาม"]]}
+];
+const ICK="prone eye ear talk smile prone eye eye talk smile prone eye ear talk smile prone hand ear talk eye sit stand book ear talk smile sit stand blocks hand hand hand talk spoon stand hand hand talk cup stand crayon ball talk people car crayon ear talk doll run ball book blocks ball smile talk talk eye cup ball blocks ball talk spoon jump hand stand talk wash jump ball blocks num book blocks talk talk people oneleg crayon hand talk shirt oneleg crayon ear talk people hand oneleg ball shapes puzzle crayon blocks shirt talk talk smile shirt oneleg scissors crayon shapes talk shirt jump puzzle sun talk wash stand crayon shapes people doll stand crayon crayon book num letter talk smile oneleg scissors num talk hand run crayon num talk brush jump crayon book talk hand".split(" ");
+const GEN=["เล่น พูดคุย และสบตากับลูกทุกวัน อย่างน้อยวันละ 15–30 นาที","อ่านนิทานหรือหนังสือภาพให้ลูกฟังทุกวัน","ชมเมื่อลูกพยายาม ไม่ดุหรือเร่งเมื่อลูกยังทำไม่ได้","หลีกเลี่ยงการให้ลูกดูหน้าจอ (มือถือ แท็บเล็ต ทีวี) โดยเฉพาะเด็กเล็ก ใช้เวลาเล่นด้วยกันแทน","ให้ลูกกินอาหารครบหมู่ นอนหลับเพียงพอ และพาไปรับวัคซีนตามนัด"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem("dspm2")||"{}")}catch(e){}
+st.r=st.r||{};st.h=st.h||[];st.days=st.days||7;
+const save=()=>{try{localStorage.setItem("dspm2",JSON.stringify(st))}catch(e){}};
+let cur=null;
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return {y,m,d}};
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const thd=dt=>dt.getDate()+" "+TM[dt.getMonth()]+" "+(dt.getFullYear()+543);
+function addM(s,n){const p=parse(s),dt=new Date(p.y,p.m-1+n,1);dt.setDate(Math.min(p.d,new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()));return dt}
+function ageOf(b,t){let y=t.y-b.y,m=t.m-b.m,d=t.d-b.d;if(d<0){m--;d+=new Date(t.y,t.m-1,0).getDate()}if(m<0){y--;m+=12}return {y,m,d,tm:y*12+m}}
+$("nm").value=st.nm||"";$("bd").value=st.bd||"";$("td").value=today();
+function showAge(auto){
+  const box=$("age"),bd=$("bd").value,td=$("td").value;
+  if(!bd||!td){box.innerHTML="<span>กรอกวันเกิดเพื่อคำนวณอายุ และเลือกช่วงอายุให้อัตโนมัติ</span>";return}
+  const a=ageOf(parse(bd),parse(td));
+  if(a.tm<0){box.innerHTML="<span>วันเกิดต้องอยู่ก่อนวันที่ประเมิน</span>";return}
+  const g=G.findIndex(x=>a.tm>=x.a&&a.tm<=x.b);
+  const nm=$("nm").value.trim();
+  const msg=g>=0?`<span>ใช้แบบประเมินช่วง <b style="font-size:20px">${G[g].l}</b></span>`:"<span>เกินช่วงอายุของแบบประเมินนี้แล้ว (สูงสุด 78 เดือน)</span>";
+  box.innerHTML=`<span>${nm?esc(nm)+" อายุ":"ลูกอายุ"}</span><b>${a.y?a.y+" ปี ":""}${a.m} เดือน ${a.d} วัน</b><span>(${a.tm} เดือนเต็ม)</span>`+msg;
+  if(auto&&g>=0){cur=g;render()}
+}
+function chips(){
+  $("chips").innerHTML=G.map((g,k)=>{const r=st.r[k]||{},v=Object.values(r),n=g.i.length;
+    const dot=v.length===n?(v.includes("f")?"var(--no)":"var(--ok)"):"";
+    return `<button class="chip${g.s?" scr":""}${k===cur?" on":""}" role="tab" aria-selected="${k===cur}" data-g="${k}">${g.l}${dot?`<span class="d" style="background:${dot}"></span>`:""}</button>`}).join("");
+  const on=$("chips").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+const tipRow=x=>`<div class="tl"><b><i style="background:${D[x[1]][2]}"></i>ข้อ ${x[0]} ${x[2]}</b><p>${x[3]}</p></div>`;
+const pad2=n=>String(n).padStart(2,"0"),ds=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+function addD(s,n){const p=parse(s);return new Date(p.y,p.m-1,p.d+n)}
+function dleft(s){const p=parse(s),t=parse(today());return Math.round((new Date(p.y,p.m-1,p.d)-new Date(t.y,t.m-1,t.d))/864e5)}
+function curInfo(){const g=G[cur],r=st.r[cur]||{},n=g.i.length,done=g.i.filter(x=>r[x[0]]).length,fails=g.i.filter(x=>r[x[0]]==="f");
+  const td=$("td").value||today();return {g,r,n,done,fails,td,due:fails.length?ds(addD(td,st.days)):null,nm:$("nm").value.trim()}}
+function sumText(){const c=curInfo();let t=`📋 ผลประเมินพัฒนาการ (DSPM)${c.nm?"\nชื่อ: "+c.nm:""}\nวันที่ประเมิน: ${thd(addM(c.td,0))}\nช่วงอายุ: ${c.g.l}\n`;
+  t+=c.fails.length?`ผล: ไม่ผ่าน ${c.fails.length} ข้อ (ต้องฝึกเพิ่ม)\n\nข้อที่ไม่ผ่าน และวิธีฝึก\n`+c.fails.map(x=>`• ข้อ ${x[0]} ${x[2]}\n  ฝึก: ${x[3]}`).join("\n")+`\n\n📅 นัดประเมินซ้ำ: ${thd(addD(c.td,st.days))} (อีก ${st.days} วัน)\nถ้าฝึกครบ 30 วันแล้วยังไม่ผ่าน ให้พาไปพบเจ้าหน้าที่สาธารณสุข`:`ผล: ผ่านทุกข้อ ✅ พัฒนาการสมวัย`;
+  return t}
+function result(){
+  const g=G[cur],r=st.r[cur]||{},n=g.i.length,done=g.i.filter(x=>r[x[0]]).length,fails=g.i.filter(x=>r[x[0]]==="f");
+  const td=$("td").value||today(),nm=$("nm").value.trim(),who=nm?esc(nm):"ลูก";
+  const dtab=`<h4>ผลการตรวจแยกตามด้าน</h4><table class="dt"><thead><tr><th>ด้าน</th><th>ผล</th></tr></thead><tbody>${D.map((d,di)=>{const its=g.i.filter(x=>x[1]===di);if(!its.length)return "";const f=its.filter(x=>r[x[0]]==="f").length,a=its.filter(x=>r[x[0]]).length;
+    return `<tr><td>${d[1]} (${d[0]})</td><td>${a<its.length?`<span class="ww">ยังไม่ครบ ${a}/${its.length}</span>`:f?`<span class="ff">✗ ไม่ผ่าน ${f} ข้อ</span>`:`<span class="pp">✓ ผ่าน</span>`}</td></tr>`}).join("")}</tbody></table>`;
+  if(done<n)return `<div class="res r0" id="res"><h3>ประเมินแล้ว ${done} จาก ${n} ข้อ</h3><div class="bar"><span style="width:${done/n*100}%"></span></div><p>ตอบให้ครบทุกข้อ แล้วผลการประเมินพร้อมคำแนะนำจะแสดงตรงนี้ทันที</p>${dtab}</div>`;
+  if(!fails.length){
+    const nx=G[cur+1];
+    return `<div class="res r1" id="res"><h3>ผ่านทุกข้อ — พัฒนาการสมวัย</h3><p>${who}ทำได้ครบทั้ง ${n} ข้อของช่วงอายุ ${g.l} เก่งมาก</p>${dtab}
+    <h4>สิ่งที่พ่อแม่ทำต่อ</h4><ol class="steps">
+    <li>เล่นและกระตุ้นพัฒนาการต่อเนื่องทุกวัน ตามคำแนะนำด้านล่าง</li>
+    ${nx?`<li>ประเมินอีกครั้งเมื่อลูกอายุ <b>${nx.l}</b>${$("bd").value?` (ประมาณ <span class="date">${thd(addM($("bd").value,nx.a))}</span>)`:""}</li>`:"<li>ลูกผ่านช่วงอายุสุดท้ายของแบบประเมินนี้แล้ว ส่งเสริมการเรียนรู้ต่อเนื่องตามวัย</li>"}
+    ${g.s?"<li>ช่วงอายุนี้เป็นช่วงคัดกรอง พาลูกไปให้เจ้าหน้าที่ที่ รพ.สต. หรือโรงพยาบาลประเมินซ้ำและบันทึกในสมุดสีชมพูด้วย</li>":""}
+    </ol>
+    ${nx?`<h4>เตรียมฝึกทักษะช่วงถัดไป (${nx.l})</h4>${nx.i.map(tipRow).join("")}`:""}
+    <h4>วิธีกระตุ้นพัฒนาการทุกวัน</h4><ul class="gen">${GEN.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  }
+  return `<div class="res r2" id="res"><h3>ไม่ผ่าน ${fails.length} ข้อ — ต้องฝึกเพิ่ม</h3><p>${who}ยังทำบางข้อของช่วงอายุ ${g.l} ไม่ได้ ไม่ต้องตกใจ เด็กแต่ละคนพัฒนาไม่เท่ากัน การฝึกอย่างสม่ำเสมอช่วยได้มาก</p>${dtab}
+  <h4>ถ้าไม่ผ่าน ทำอย่างไร</h4><ol class="steps">
+  <li><b>ฝึกลูกทุกวัน</b> ในข้อที่ไม่ผ่านตามวิธีด้านล่าง วันละหลายครั้ง ครั้งละสั้น ๆ ขณะเล่น</li>
+  <li><b>นัดประเมินซ้ำ</b> เฉพาะข้อที่ไม่ผ่าน อีก <span class="seg">${[7,14,30].map(n=>`<button data-days="${n}" class="${st.days===n?"on":""}" aria-pressed="${st.days===n}">${n} วัน</button>`).join("")}</span> ตรงกับ <span class="date">${thd(addD(td,st.days))}</span>
+  <small class="sm">กด “บันทึกผล” แล้วเว็บจะเตือนเมื่อถึงวันนัด · คู่มือ DSPM แนะนำให้ฝึกต่อเนื่องครบ 30 วันก่อนสรุปผล</small></li>
+  <li><b>ถ้ายังไม่ผ่าน</b> พาลูกไปพบเจ้าหน้าที่สาธารณสุขที่ รพ.สต. หรือโรงพยาบาลใกล้บ้าน พร้อมสมุดสีชมพู เพื่อประเมินอย่างละเอียดและรับการช่วยเหลือ</li>
+  <li><b>ไปพบแพทย์ทันที</b> ไม่ต้องรอ หากลูกทำสิ่งที่เคยทำได้ไม่ได้แล้ว ไม่สบตา ไม่ตอบสนองต่อเสียง หรือพ่อแม่กังวลมาก</li></ol>
+  <h4>วิธีฝึกข้อที่ไม่ผ่าน</h4>${fails.map(tipRow).join("")}
+  <h4>วิธีกระตุ้นพัฒนาการทุกวัน</h4><ul class="gen">${GEN.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+}
+function hist(){
+  if(!st.h.length){$("hbody").innerHTML='<p class="empty">ยังไม่มีผลที่บันทึก ประเมินให้ครบทุกข้อแล้วกด “บันทึกผล”</p>';return}
+  $("hbody").innerHTML=`<table class="dt stack"><thead><tr><th>วันที่ประเมิน</th><th>ช่วงอายุ</th><th>ผล</th><th>ข้อที่ไม่ผ่าน</th><th>นัดซ้ำ</th><th></th></tr></thead><tbody>${st.h.slice().reverse().map(h=>`<tr><td data-l="วันที่">${thd(addM(h.d,0))}</td><td data-l="ช่วงอายุ"><button class="go" data-g="${h.g}">${G[h.g].l}</button></td><td data-l="ผล">${h.f.length?'<span class="ff">✗ ไม่ผ่าน</span>':'<span class="pp">✓ สมวัย</span>'}</td><td data-l="ไม่ผ่าน">${h.f.length?h.f.map(n=>"ข้อ "+n).join(", "):"–"}</td><td data-l="นัดซ้ำ">${h.due?thd(addM(h.due,0)):"–"}</td><td><button class="del" data-del="${h.id}" aria-label="ลบรายการนี้">×</button></td></tr>`).join("")}</tbody></table><p class="note">ผลบันทึกไว้ในเครื่องนี้ · ส่งเข้า LINE ไว้ด้วยเพื่อไม่ให้หาย</p>`;
+}
+function appt(){const n=st.next;if(!n){$("appt").innerHTML="";return}const L=dleft(n.due),who=st.nm?esc(st.nm):"ลูก";
+  $("appt").innerHTML=`<div class="appt${L<=0?" due":""}"><div><b class="big">${L<=0?"⏰ ถึงวันประเมินซ้ำแล้ว":"📅 นัดประเมินซ้ำอีก "+L+" วัน"}</b>${who} · ช่วงอายุ ${G[n.g].l} · วันที่ ${thd(addM(n.due,0))} · ข้อที่ต้องประเมินซ้ำ: ${n.f.map(x=>"ข้อ "+x).join(", ")}</div>
+  <div class="acts" style="margin:0"><button class="btn pri" id="re">เริ่มประเมินซ้ำ</button><button class="btn" id="cx">ยกเลิกนัด</button></div></div>`}
+$("appt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="re"){const n=st.next;cur=n.g;const r=st.r[cur]=st.r[cur]||{};n.f.forEach(k=>delete r[k]);$("td").value=today();save();render();$("form").scrollIntoView({block:"start"})}
+  if(b.id==="cx"){delete st.next;save();render()}});
+$("hbody").addEventListener("click",e=>{const d=e.target.closest(".del");if(d){st.h=st.h.filter(h=>String(h.id)!==d.dataset.del);save();render()}});
+function render(){
+  hist();appt();if(typeof mini==="function")mini();
+  chips();
+  if(cur===null){$("form").innerHTML='<div class="empty">กรอกวันเกิดด้านบน หรือแตะเลือกช่วงอายุ</div>';return}
+  const g=G[cur],r=st.r[cur]||{};
+  let h=`<div class="ghd"><h3>ช่วงอายุ ${g.l}</h3>${g.s?'<span class="tag">ช่วงคัดกรองโดยเจ้าหน้าที่</span>':""}</div>`;
+  if(g.e)h+=`<p class="note" style="margin:6px 0 0">อุปกรณ์ที่ใช้ประเมิน</p><ul class="eq">${g.e.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  D.forEach((d,di)=>{const its=g.i.filter(x=>x[1]===di);if(!its.length)return;
+    h+=`<div class="dom"><h4><i style="background:${d[2]}"></i>${d[1]} (${d[0]})</h4>`+its.map(x=>{const v=r[x[0]];
+      return `<div class="it ${v||""}"><div class="top"><div class="tx"><span class="n">ข้อ ${x[0]}</span>${x[2]}</div><svg class="ico" style="color:${D[x[1]][2]}" aria-hidden="true"><use href="#i-${ICK[x[0]-1]}"/></svg><div class="bt"><button class="y${v==="p"?" on":""}" data-i="${x[0]}" data-v="p" aria-pressed="${v==="p"}">ผ่าน</button><button class="x${v==="f"?" on":""}" data-i="${x[0]}" data-v="f" aria-pressed="${v==="f"}">ไม่ผ่าน</button></div></div><details${v==="f"?" open":""}><summary>${v==="f"?"วิธีฝึกข้อนี้":"วิธีฝึก"}</summary><p class="tip">${x[3]}</p></details></div>`}).join("")+"</div>"});
+  const c=curInfo(),full=c.done===c.n;
+  const gcal=c.due?`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("ประเมินพัฒนาการซ้ำ "+(c.nm||"ลูก"))}&dates=${c.due.replace(/-/g,"")}/${ds(addD(c.due,1)).replace(/-/g,"")}&details=${encodeURIComponent("ช่วงอายุ "+c.g.l+" ข้อที่ไม่ผ่าน: "+c.fails.map(x=>x[0]).join(", "))}`:"";
+  h+=result()+`<div class="acts">${full?`<button class="btn pri" id="sv">บันทึกผล</button><a class="btn line" id="ln" href="https://line.me/R/share?text=${encodeURIComponent(sumText())}" target="_blank" rel="noopener">ส่งผลเข้า LINE</a>${gcal?`<a class="btn" href="${gcal}" target="_blank" rel="noopener">เพิ่มนัดในปฏิทิน</a>`:""}<button class="btn" id="cp">คัดลอก</button>`:""}<button class="btn" id="rs">ล้างผลช่วงอายุนี้</button><span id="cpm" class="note" role="status"></span></div>${full?'<p class="note">ส่งเข้า LINE: เลือกแชตครอบครัว แชตกับเจ้าหน้าที่ หรือ Keep ของตัวเอง เพื่อเก็บผลไว้ดูย้อนหลัง</p>':""}`;
+  $("form").innerHTML=h;
+}
+$("form").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.i){const g=G[cur],r=st.r[cur]=st.r[cur]||{},k=b.dataset.i,before=g.i.filter(x=>r[x[0]]).length;
+    r[k]=r[k]===b.dataset.v?undefined:b.dataset.v;if(!r[k])delete r[k];st.d=st.d||{};st.d[cur]=$("td").value||today();save();
+    const after=g.i.filter(x=>r[x[0]]).length,y=window.scrollY;render();window.scrollTo(0,y);
+    if(after===g.i.length&&before<after){const el=$("res");if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}}
+  else if(b.dataset.days){st.days=+b.dataset.days;save();const y=window.scrollY;render();window.scrollTo(0,y)}
+  else if(b.id==="sv"){const c=curInfo();st.h=st.h.filter(h=>!(h.g===cur&&h.d===c.td));st.h.push({id:Date.now(),g:cur,d:c.td,f:c.fails.map(x=>x[0]),due:c.due});
+    if(c.due)st.next={g:cur,due:c.due,f:c.fails.map(x=>x[0])};else if(st.next&&st.next.g===cur)delete st.next;save();render();
+    const m=$("cpm");if(m)m.textContent=c.due?"บันทึกแล้ว และตั้งนัดประเมินซ้ำให้แล้ว":"บันทึกผลแล้ว";}
+  else if(b.id==="rs"){delete st.r[cur];if(st.d)delete st.d[cur];save();render()}
+  else if(b.id==="cp"){const g=G[cur],r=st.r[cur]||{},nm=$("nm").value.trim(),f=g.i.filter(x=>r[x[0]]==="f");
+    let txt=sumText();
+    navigator.clipboard.writeText(txt).then(()=>$("cpm").textContent="คัดลอกแล้ว ส่งให้คุณหมอหรือเก็บไว้ได้เลย").catch(()=>$("cpm").textContent="คัดลอกไม่ได้ในเบราว์เซอร์นี้")}
+});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=+b.dataset.g;render()}});
+$("nm").addEventListener("input",()=>{st.nm=$("nm").value;save();showAge(false)});
+$("bd").addEventListener("change",()=>{st.bd=$("bd").value;save();showAge(true)});
+$("td").addEventListener("change",()=>{showAge(true);if(cur!==null)render()});
+
+{const side=$("side"),scrim=$("scrim"),bg=$("burger");
+ const tog=o=>{side.classList.toggle("open",o);scrim.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+ bg.addEventListener("click",()=>tog(!side.classList.contains("open")));scrim.addEventListener("click",()=>tog(false));
+ document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();tog(false);
+  let el=$(a.dataset.go);if(!el&&a.dataset.go==="res")el=$("assess");if(el)el.scrollIntoView({block:"start"})});
+ const ids=["child","assess","res","hist","howto"];
+ const mark=()=>{let cur0="child";for(const id of ids){const el=$(id);if(el&&el.getBoundingClientRect().top<140)cur0=id}
+  document.querySelectorAll("[data-go]").forEach(a=>a.classList.toggle("on",a.dataset.go===cur0&&!a.classList.contains("brand")))};
+ addEventListener("scroll",mark,{passive:true});mark();}
+function mini(){const n=st.next,m=$("mini");if(!m)return;if(!n){m.innerHTML=st.h.length?`<p class="note" style="margin:0 6px">บันทึกผลแล้ว ${st.h.length} ครั้ง</p>`:"";return}
+ const L=dleft(n.due);m.innerHTML=`<div class="box"><b>${L<=0?"ถึงวันประเมินซ้ำ":"นัดประเมินซ้ำ"}</b>${L<=0?"กดเริ่มประเมินซ้ำได้เลย":"อีก "+L+" วัน · "+thd(addM(n.due,0))}</div>`}
+render();showAge(true);
+}
+</script>
+</body>
+</html>
